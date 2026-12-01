@@ -8,7 +8,7 @@ no external binaries.
 | Feature | Decoder | Encoder |
 |---|:---:|:---:|
 | AAC-LC profile (ADTS transport) | ✅ | ✅ |
-| Sample rates | ✅ all 13 (8–96 kHz) | ✅ 44.1 / 48 kHz |
+| Sample rates | ✅ all 13 (8–96 kHz) | ✅ all 13 (8–96 kHz) |
 | Channels | ✅ mono (SCE), stereo (CPE) | ✅ mono (SCE), stereo (CPE) |
 | Long / short windows, block switching | ✅ incl. "meaningless" transitions | ✅ transient detection, 1-block lookahead |
 | Window shapes | ✅ sine and KBD | ✅ sine |
@@ -57,7 +57,7 @@ go get github.com/arabian9ts/aac-go
 import aac "github.com/arabian9ts/aac-go"
 
 enc, err := aac.NewEncoder(aac.Config{
-	SampleRate: 44100, // 44100 or 48000
+	SampleRate: 44100, // any AAC rate, 7350 to 96000
 	Channels:   2,     // 1 (mono) or 2 (stereo)
 	Quality:    0.6,   // 0..1, VBR: bitrate/fidelity trade-off
 })

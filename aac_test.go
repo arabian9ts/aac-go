@@ -192,7 +192,7 @@ func TestEncoderEnforcesAACLCFrameSizeLimit(t *testing.T) {
 
 func TestNewEncoderValidation(t *testing.T) {
 	for _, config := range []Config{
-		{SampleRate: 32000, Channels: 1},
+		{SampleRate: 44000, Channels: 1},
 		{SampleRate: 44100, Channels: 0},
 		{SampleRate: 44100, Channels: 3},
 		{SampleRate: 44100, Channels: 1, Quality: -0.1},

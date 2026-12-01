@@ -2,7 +2,8 @@
 // decoder in pure Go, producing and consuming ADTS streams.
 //
 // See the README for the implemented subset and the extension seams: long
-// windows only, mono SCE and stereo CPE, 44.1/48 kHz.
+// windows only, mono SCE and stereo CPE, all AAC sampling frequencies (7.35
+// to 96 kHz).
 package aac
 
 import (
@@ -44,8 +45,8 @@ func (c Config) validate() (samplingFrequencyIndex int, err error) {
 		return 0, fmt.Errorf("AAC encoder supports one or two channels, got %d", c.Channels)
 	}
 	index, ok := tables.SamplingFrequencyIndex(c.SampleRate)
-	if !ok || (c.SampleRate != 44100 && c.SampleRate != 48000) {
-		return 0, fmt.Errorf("AAC encoder supports 44100 or 48000 Hz, got %d", c.SampleRate)
+	if !ok {
+		return 0, fmt.Errorf("AAC encoder supports the AAC sampling frequencies from 7350 to 96000 Hz, got %d", c.SampleRate)
 	}
 	if !(c.Quality >= 0 && c.Quality <= 1) {
 		return 0, fmt.Errorf("AAC quality %g is outside [0, 1]", c.Quality)
